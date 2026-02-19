@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pokémon Team Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <div class="controls">
+        <div>
+          <h2>Pokemon Name or ID</h2>
+          <input id="pokemonInput" type="text" placeholder="pikachu or 25" />
+        </div>
+        <button id="submitBtn">Find</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <section id="pokemonPanel" class="pokemon" hidden>
+        <div class="spriteBox">
+          <img id="pokemonImg"/>
+        </div>
+
+        <div class="details">
+          <div class="pills">
+            <span class="pill" id="pokemonNamePill">Name</span>
+            <span class="pill" id="pokemonIdPill">#</span>
+            <span class="pill" id="pokemonTypePill">Types</span>
+          </div>
+
+          <div class="audioRow">
+            <strong>Cry:</strong>
+            <audio id="pokemonAudio" controls preload="none"></audio>
+            <span id="audioHint" class="tiny"></span>
+          </div>
+
+          <div class="movesGrid">
+            <div><label for="move1">Move 1</label><select id="move1"></select></div>
+            <div><label for="move2">Move 2</label><select id="move2"></select></div>
+            <div><label for="move3">Move 3</label><select id="move3"></select></div>
+            <div><label for="move4">Move 4</label><select id="move4"></select></div>
+          </div>
+
+          <div class="btnRow">
+            <button id="addTeamBtn" class="good" disabled>Add to Team</button>
+            <button id="clearCurrentBtn" class="bad" type="button">Clear Current</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card">
+      <div class="teamHeader">
+        <h2>Team</h2>
+        <div class="tiny"><span id="teamCount">0</span>/6</div>
+      </div>
+
+      <div id="teamList" class="teamList"></div>
+
+      <div class="btnRow">
+        <button id="clearTeamBtn" class="bad" type="button">Clear Team</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
